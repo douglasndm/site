@@ -16,7 +16,7 @@
     {
         "id": "d130b6f1-85a6-446c-a842-8583ee0219bd",
         "friendlyPackageName": "teams",
-        "name": "Controle de Validades para Times",
+        "name": "Validades para Times",
         "description": "O melhor aplicativo de validades que você já conheçe agora sincronizado os dados entre seu time",
         "logo": "./Assets/Images/Apps/teams.png",
         "AppStore": "https://apps.apple.com/us/app/validades-para-times/id1568936353",
@@ -26,20 +26,6 @@
         "textColor": "#FFFFFF",
         "logoIsWhite": true,
         "tags": "validades, produtos, vencimentos, mercado, loja, vencido, produto, lojas, promotor, validade, produto vencimento, aplicativo para vencimentos, aplicativo para loja, aplicativo para controlar vencimentos"
-    },
-    {
-        "id": "72cc6bca-0234-44f9-98b5-14d7ba702676",
-        "friendlyPackageName": "deepvoid",
-        "name": "DeepVoid — Space Facts",
-        "description": "Explore o universo com DeepVoid, um guia claro e imersivo sobre ciência espacial.",
-        "logo": "./Assets/Images/Apps/deepvoid.png",
-        "AppStore": "https://apps.apple.com/app/deepvoid-space-facts/id6757537334",
-        "GooglePlay": "https://play.google.com/store/apps/details?id=dev.douglasndm.deepvoid",
-        "MSStoreID": "",
-        "backgroundColor": "#050A17",
-        "textColor": "#FFFFFF",
-        "logoIsWhite": true,
-        "tags": "espaço,astronomia,universo,cosmos,estação espacial,foguetes,asteroides,buracos negros,gravidade,NASA"
     },
     {
         "id": "4547ba40-6a75-4f9b-9079-6629ee4e8cad",
@@ -54,6 +40,20 @@
         "textColor": "#FFFFFF",
         "logoIsWhite": true,
         "tags": "game, gamelog, video-games, playstation, xbox, nintendo, steam, pc gaming, jogos, tracker"
+    },
+    {
+        "id": "72cc6bca-0234-44f9-98b5-14d7ba702676",
+        "friendlyPackageName": "deepvoid",
+        "name": "DeepVoid — Space Facts",
+        "description": "Explore o universo com DeepVoid, um guia claro e imersivo sobre ciência espacial.",
+        "logo": "./Assets/Images/Apps/deepvoid.png",
+        "AppStore": "https://apps.apple.com/app/deepvoid-space-facts/id6757537334",
+        "GooglePlay": "https://play.google.com/store/apps/details?id=dev.douglasndm.deepvoid",
+        "MSStoreID": "",
+        "backgroundColor": "#050A17",
+        "textColor": "#FFFFFF",
+        "logoIsWhite": true,
+        "tags": "espaço,astronomia,universo,cosmos,estação espacial,foguetes,asteroides,buracos negros,gravidade,NASA"
     },
     {
         "id": "13f261d0-05e0-419b-a777-533375125958",
