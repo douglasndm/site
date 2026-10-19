@@ -3,3 +3,5 @@ Allow: /
 
 User-agent: Google-adstxt
 Disallow:
+
+Sitemap: https://douglasndm.dev/sitemap.xml

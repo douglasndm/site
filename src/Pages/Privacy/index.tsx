@@ -1,9 +1,9 @@
 /* eslint-disable react/jsx-no-target-blank */
 import React from 'react';
-import { Helmet } from 'react-helmet';
 
 import Footer from '../../Components/Footer';
 import Header from '../../Components/Header';
+import SEO from '../../Components/SEO';
 
 import {
     Container,
@@ -17,9 +17,12 @@ import {
 
 const Privacy: React.FC = () => (
     <Container>
-        <Helmet>
-            <title>Política de Privacidade | douglasndm.dev</title>
-        </Helmet>
+        <SEO
+            title="Política de Privacidade"
+            description="Política de Privacidade e diretrizes de proteção e tratamento de dados pessoais dos aplicativos e do site douglasndm.dev, em conformidade com a LGPD."
+            keywords="política de privacidade, privacidade, lgpd, proteção de dados, douglasndm, aplicativos"
+            canonicalUrl="https://douglasndm.dev/privacy"
+        />
 
         <Header />
 

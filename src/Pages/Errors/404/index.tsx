@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
-import { Helmet } from 'react-helmet';
 
 import Footer from '../../../Components/Footer';
 import Header from '../../../Components/Header';
+import SEO from '../../../Components/SEO';
 
 import {
     Container,
@@ -23,10 +23,11 @@ const Error_404: React.FC = () => {
     }, []);
     return (
         <Container>
-            <Helmet>
-                <title>Oops... | douglasndm</title>
-                <meta name="robots" content="noindex" />
-            </Helmet>
+            <SEO
+                title="Página não encontrada"
+                description="A página que você tentou acessar não existe ou foi movida."
+                noIndex
+            />
 
             <Header />
 

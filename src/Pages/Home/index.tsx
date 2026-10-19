@@ -1,11 +1,11 @@
-import React from 'react';
-import { Helmet } from 'react-helmet';
+import React, { useMemo } from 'react';
 
 import apps from '../../Data/Applications.json';
 
 import Header from '../../Components/Header';
 import AppItem from '../../Components/AppItem';
 import Footer from '../../Components/Footer';
+import SEO from '../../Components/SEO';
 
 import {
     Container,
@@ -15,15 +15,31 @@ import {
 } from './styles';
 
 const Home: React.FC = () => {
+    const websiteSchema = useMemo(
+        () => ({
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'douglasndm.dev',
+            url: 'https://douglasndm.dev/',
+            description:
+                'Conheça aplicativos úteis, modernos e independentes feitos para facilitar sua vida.',
+            author: {
+                '@type': 'Person',
+                name: 'Douglas Nunes de Mattos',
+            },
+        }),
+        []
+    );
+
     return (
         <Container>
-            <Helmet>
-                <title>Apps | douglasndm.dev</title>
-                <meta
-                    name="description"
-                    content="Conheça aplicativos úteis, modernos e independentes feitos para facilitar sua vida."
-                />
-            </Helmet>
+            <SEO
+                title="Apps"
+                description="Conheça aplicativos úteis, modernos e independentes feitos para facilitar sua vida."
+                keywords="aplicativos, apps mobile, ios, android, controle de validades, deepvoid, pet gallery, playtrax, tabuada, jogo da velha, douglasndm"
+                canonicalUrl="https://douglasndm.dev/"
+                schemaJson={websiteSchema}
+            />
 
             <Header />
 

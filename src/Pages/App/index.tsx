@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router';
-import { Helmet } from 'react-helmet';
 
 import apps from '../../Data/Applications.json';
 
 import Header from '../../Components/Header';
 import AppItem from '../../Components/AppItem';
 import Footer from '../../Components/Footer';
+import SEO from '../../Components/SEO';
 
 import {
     Container,
@@ -45,8 +45,51 @@ const App: React.FC = () => {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }, [app_id]);
 
-    useEffect(() => {
-        document.title = `${app?.name} | douglasndm.dev`;
+    const canonicalUrl = useMemo(() => {
+        if (!app) return undefined;
+        if (app.friendlyPackageName === 'expirychecker') {
+            return 'https://controledevalidades.com/aplicativo/';
+        }
+        return `https://douglasndm.dev/app/${app.friendlyPackageName || app.id}`;
+    }, [app]);
+
+    const appSchema = useMemo(() => {
+        if (!app) return undefined;
+
+        const platforms: string[] = [];
+        if (app.GooglePlay) platforms.push('Android');
+        if (app.AppStore) platforms.push('iOS');
+        if (app.MSStoreID) platforms.push('Windows');
+
+        const tagsLower = app.tags.toLowerCase();
+        let category = 'UtilitiesApplication';
+        if (tagsLower.includes('jogo') || tagsLower.includes('game')) {
+            category = 'GameApplication';
+        } else if (app.friendlyPackageName === 'teams') {
+            category = 'BusinessApplication';
+        }
+
+        const appPageUrl = `https://douglasndm.dev/app/${app.friendlyPackageName || app.id}`;
+        const logoUrl = `https://douglasndm.dev/${app.logo.replace(/^\.?\//, '')}`;
+
+        return {
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareApplication',
+            name: app.name,
+            description: app.description,
+            applicationCategory: category,
+            operatingSystem:
+                platforms.length > 0 ? platforms.join(', ') : 'Android, iOS',
+            offers: {
+                '@type': 'Offer',
+                price: '0',
+                priceCurrency: 'BRL',
+            },
+            image: logoUrl,
+            url: appPageUrl,
+            ...(app.GooglePlay ? { downloadUrl: app.GooglePlay } : {}),
+            ...(app.AppStore ? { installUrl: app.AppStore } : {}),
+        };
     }, [app]);
 
     const relatedApps = useMemo(
@@ -57,19 +100,22 @@ const App: React.FC = () => {
 
     return (
         <Container>
-            {app && (
-                <Helmet>
-                    <title>{app.name} | douglasndm.dev</title>
-                    <meta name="description" content={app.description} />
-                    <meta name="keywords" content={app.tags} />
-
-                    {app.friendlyPackageName === 'expirychecker' && (
-                        <link
-                            rel="canonical"
-                            href="https://controledevalidades.com/aplicativo/"
-                        />
-                    )}
-                </Helmet>
+            {app ? (
+                <SEO
+                    title={app.name}
+                    description={app.description}
+                    keywords={app.tags}
+                    canonicalUrl={canonicalUrl}
+                    image={app.logo}
+                    imageAlt={`Logo do aplicativo ${app.name}`}
+                    schemaJson={appSchema}
+                />
+            ) : (
+                <SEO
+                    title="App não encontrado"
+                    description="O aplicativo solicitado não foi encontrado ou mudou de endereço."
+                    noIndex
+                />
             )}
 
             <Header />

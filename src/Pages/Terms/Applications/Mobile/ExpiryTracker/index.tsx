@@ -1,8 +1,8 @@
 import React from 'react';
-import { Helmet } from 'react-helmet';
 
 import Footer from '../../../../../Components/Footer';
 import Header from '../../../../../Components/Header';
+import SEO from '../../../../../Components/SEO';
 
 import {
     Container,
@@ -16,9 +16,12 @@ import {
 
 const ExpiryTracker: React.FC = () => (
     <Container>
-        <Helmet>
-            <title>Termos do Controle de Validade | douglasndm.dev</title>
-        </Helmet>
+        <SEO
+            title="Termos do Controle de Validade"
+            description="Regras e condições aplicáveis ao uso do aplicativo Controle de Validade, Validades para Times e suas modalidades de assinatura."
+            keywords="termos controle de validade, termos validades times, validade produtos, assinatura aplicativo"
+            canonicalUrl="https://douglasndm.dev/terms/expiry-tracker"
+        />
 
         <Header />
 

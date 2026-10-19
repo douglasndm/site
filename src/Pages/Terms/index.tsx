@@ -1,8 +1,8 @@
 import React from 'react';
-import { Helmet } from 'react-helmet';
 
 import Footer from '../../Components/Footer';
 import Header from '../../Components/Header';
+import SEO from '../../Components/SEO';
 
 import {
     Container,
@@ -16,9 +16,12 @@ import {
 
 const Terms: React.FC = () => (
     <Container>
-        <Helmet>
-            <title>Termos de Uso | douglasndm.dev</title>
-        </Helmet>
+        <SEO
+            title="Termos de Uso"
+            description="Termos de uso e condições gerais aplicáveis ao acesso e utilização do site e aplicativos vinculados a douglasndm.dev."
+            keywords="termos de uso, condições de uso, termos douglasndm, aplicativos, regras"
+            canonicalUrl="https://douglasndm.dev/terms"
+        />
 
         <Header />
 

@@ -1,9 +1,9 @@
 import React from 'react';
 import { useParams } from 'react-router';
 import { isAndroid, isIOS, isWindows } from 'react-device-detect';
-import { Helmet } from 'react-helmet';
 
 import apps from '../../Data/Applications.json';
+import SEO from '../../Components/SEO';
 
 interface Params {
     appId: string;
@@ -30,10 +30,7 @@ const DirectLink: React.FC = () => {
 
     return (
         <>
-            <Helmet>
-                <title>Redirecting | douglasndm</title>
-                <meta name="robots" content="noindex" />
-            </Helmet>
+            <SEO title="Redirecionando..." noIndex />
             <h1>redirecting...</h1>
         </>
     );
