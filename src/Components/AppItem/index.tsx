@@ -120,7 +120,7 @@ const AppItem: React.FC<Props> = ({
                                 target="_blank"
                                 rel="noreferrer"
                             >
-                                Mais informações
+                                Site oficial
                             </SecondaryButton>
                         </ActionButtons>
                     )}

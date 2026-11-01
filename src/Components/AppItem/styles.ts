@@ -162,10 +162,11 @@ const buttonBase = css`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.6rem 1.1rem;
-    font-size: 0.92rem;
+    height: 44px;
+    padding: 0 1.25rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    border-radius: 999px;
+    border-radius: 8px;
     transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 `;
 
