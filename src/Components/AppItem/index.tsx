@@ -108,7 +108,17 @@ const AppItem: React.FC<Props> = ({
                                 target={store.isMS ? '_self' : '_blank'}
                                 rel={store.isMS ? undefined : 'noreferrer'}
                             >
-                                <StoreBadge src={store.src} alt={store.alt} />
+                                <StoreBadge
+                                    src={store.src}
+                                    alt={store.alt}
+                                    // Google/Apple já têm cantos arredondados no SVG;
+                                    // o da Microsoft é reto.
+                                    style={
+                                        store.isMS
+                                            ? { borderRadius: 8 }
+                                            : undefined
+                                    }
+                                />
                             </a>
                         ))}
                     </StoreButtons>

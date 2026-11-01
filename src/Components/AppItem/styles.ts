@@ -137,7 +137,6 @@ export const StoreBadge = styled.img`
     height: 44px;
     width: auto;
     object-fit: contain;
-    border-radius: 8px;
     transition: transform 0.2s ease, opacity 0.2s ease;
 
     &:hover {
