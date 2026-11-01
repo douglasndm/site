@@ -12,7 +12,6 @@ export default {
             ...apps.map((app) => `/app/${app.friendlyPackageName || app.id}`),
             '/privacy',
             '/terms',
-            '/terms/expiry-tracker',
         ];
     },
 } satisfies Config;
