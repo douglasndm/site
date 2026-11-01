@@ -47,9 +47,6 @@ const App: React.FC = () => {
 
     const canonicalUrl = useMemo(() => {
         if (!app) return undefined;
-        if (app.friendlyPackageName === 'expirychecker') {
-            return 'https://controledevalidades.com/aplicativo/';
-        }
         return `https://douglasndm.dev/app/${app.friendlyPackageName || app.id}`;
     }, [app]);
 
