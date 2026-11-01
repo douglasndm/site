@@ -1,7 +1,7 @@
 {
     "compilerOptions": {
         "target": "es2023",
-        "jsx": "react",
+        "jsx": "react-jsx",
         "module": "esnext",
         "moduleResolution": "bundler",
         "allowJs": true,
@@ -14,7 +14,8 @@
         "resolveJsonModule": true,
         "isolatedModules": true,
         "noEmit": true,
-        "types": ["node"]
+        "types": ["node", "vite/client", "@react-router/node"],
+        "rootDirs": [".", "./.react-router/types"]
     },
-    "include": ["src"]
+    "include": ["src", "react-router.config.ts", ".react-router/types/**/*"]
 }

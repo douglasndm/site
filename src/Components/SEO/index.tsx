@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helmet } from 'react-helmet';
 
 interface SEOProps {
     title?: string;
@@ -49,7 +48,7 @@ const SEO: React.FC<SEOProps> = ({
     const formattedImageAlt = imageAlt || formattedTitle;
 
     return (
-        <Helmet>
+        <>
             <title>{formattedTitle}</title>
             <meta name="description" content={description} />
             {keywords && <meta name="keywords" content={keywords} />}
@@ -82,7 +81,7 @@ const SEO: React.FC<SEOProps> = ({
                     {JSON.stringify(schemaJson)}
                 </script>
             )}
-        </Helmet>
+        </>
     );
 };
 

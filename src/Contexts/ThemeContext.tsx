@@ -26,10 +26,6 @@ const ThemeModeContext = createContext<ThemeContextData>({
 });
 
 const getPreferredTheme = (): ThemeMode => {
-    if (typeof window === 'undefined') {
-        return 'light';
-    }
-
     const savedTheme = window.localStorage.getItem(STORAGE_KEY) as ThemeMode;
 
     if (savedTheme === 'light' || savedTheme === 'dark') {
@@ -44,17 +40,24 @@ const getPreferredTheme = (): ThemeMode => {
 export const ThemeModeProvider: React.FC<ThemeModeProviderProps> = ({
     children,
 }: ThemeModeProviderProps) => {
-    const [themeMode, setThemeMode] = useState<ThemeMode>(getPreferredTheme);
+    // Começa em 'light' para o HTML pré-renderizado bater com a hidratação;
+    // a preferência real é aplicada logo após montar no navegador.
+    const [themeMode, setThemeMode] = useState<ThemeMode>('light');
 
     useEffect(() => {
-        window.localStorage.setItem(STORAGE_KEY, themeMode);
+        setThemeMode(getPreferredTheme());
+    }, []);
+
+    useEffect(() => {
         document.documentElement.setAttribute('data-theme', themeMode);
     }, [themeMode]);
 
     const toggleTheme = useCallback(() => {
-        setThemeMode((currentTheme) =>
-            currentTheme === 'light' ? 'dark' : 'light'
-        );
+        setThemeMode((currentTheme) => {
+            const next = currentTheme === 'light' ? 'dark' : 'light';
+            window.localStorage.setItem(STORAGE_KEY, next);
+            return next;
+        });
     }, []);
 
     const value = useMemo(

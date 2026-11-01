@@ -22,3 +22,7 @@
 
 npm-debug.log*
 pnpm-debug.log*
+
+# react-router
+/.react-router
+/build

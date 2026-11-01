@@ -2,24 +2,26 @@
     "name": "douglasndmsite",
     "version": "0.1.0",
     "private": true,
+    "type": "module",
     "scripts": {
-        "dev": "vite",
-        "start": "vite",
-        "build": "tsc && vite build",
-        "preview": "vite preview"
+        "dev": "react-router dev",
+        "start": "react-router dev",
+        "typecheck": "react-router typegen && tsc",
+        "build": "react-router build",
+        "preview": "pnpm dlx serve build/client"
     },
     "dependencies": {
+        "@react-router/node": "^7.18.5",
+        "isbot": "^5.2.2",
         "react": "^19.2.5",
         "react-device-detect": "^1.17.0",
         "react-dom": "^19.2.5",
-        "react-helmet": "^6.1.0",
         "react-icons": "^5.6.0",
-        "react-router": "^7.18.4",
-        "react-router-dom": "^7.14.1",
-        "styled-components": "^6.4.0",
-        "web-vitals": "^1.1.2"
+        "react-router": "7.18.5",
+        "styled-components": "^6.4.0"
     },
     "devDependencies": {
+        "@react-router/dev": "^7.18.5",
         "@testing-library/jest-dom": "^5.11.4",
         "@testing-library/react": "^11.1.0",
         "@testing-library/user-event": "^12.1.10",
@@ -27,7 +29,6 @@
         "@types/node": "^25.6.0",
         "@types/react": "^19.2.14",
         "@types/react-dom": "^19.2.3",
-        "@types/react-helmet": "^6.1.5",
         "@typescript-eslint/eslint-plugin": "^8.58.2",
         "@typescript-eslint/parser": "^8.58.2",
         "@vitejs/plugin-react": "^6.0.1",
