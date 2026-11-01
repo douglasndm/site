@@ -2,9 +2,9 @@
     {
         "id": "d86c7b0c-9fb3-44f4-9f87-527beb7fafd5",
         "friendlyPackageName": "expirychecker",
-        "name": "Controle de Validades",
+        "name": "Controle de Validade",
         "description": "O melhor aplicativo para reduzir as perdas do seu negócio!",
-        "logo": "./Assets/Images/Apps/expirychecker.png",
+        "logo": "./Assets/Images/Apps/expirytracker.png",
         "AppStore": "https://apps.apple.com/us/app/controle-de-validade/id1549418617",
         "GooglePlay": "https://play.google.com/store/apps/details?id=com.controledevalidade",
         "MSStoreID": "",
