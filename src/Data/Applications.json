@@ -34,7 +34,7 @@
         "description": "Nunca mais esqueça de terminar um jogo, cadastre e acompanhe todos os seus jogos em todas as plataformas",
         "logo": "./Assets/Images/Apps/playtrax.png",
         "AppStore": "https://apps.apple.com/us/app/gamelog-now-playing/id6746947488",
-        "GooglePlay": "https://play.google.com/store/apps/details?id=dev.douglasndm.playtrax",
+        "GooglePlay": "",
         "MSStoreID": "",
         "MoreInfoURL": "https://playtrax.app",
         "backgroundColor": "#1e293b",
