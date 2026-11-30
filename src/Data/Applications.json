@@ -28,6 +28,21 @@
         "tags": "validades, produtos, vencimentos, mercado, loja, vencido, produto, lojas, promotor, validade, produto vencimento, aplicativo para vencimentos, aplicativo para loja, aplicativo para controlar vencimentos"
     },
     {
+        "id": "d5aa2060-23fc-456e-987e-80c95c81f0f1",
+        "friendlyPackageName": "vod2clips",
+        "name": "Vod2Clips",
+        "description": "Terminou a live, seus clipes chegam prontos: cortados, legendados e na vertical.",
+        "logo": "./Assets/Images/Apps/vod2clips.svg",
+        "AppStore": "",
+        "GooglePlay": "",
+        "MSStoreID": "",
+        "MoreInfoURL": "https://vod2clips.live",
+        "backgroundColor": "#24242c",
+        "textColor": "#FFFFFF",
+        "logoIsWhite": true,
+        "tags": "clip, clips, twitch, vod, youtube, kick, streamers, stream, live, lives"
+    },
+    {
         "id": "4547ba40-6a75-4f9b-9079-6629ee4e8cad",
         "friendlyPackageName": "playtrax",
         "name": "Playtrax",
