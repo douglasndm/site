@@ -14,20 +14,6 @@
         "tags": "validades, produtos, vencimentos, mercado, loja, vencido, produto, lojas, promotor, validade, produto vencimento, aplicativo para vencimentos, aplicativo para loja, aplicativo para controlar vencimentos"
     },
     {
-        "id": "d130b6f1-85a6-446c-a842-8583ee0219bd",
-        "friendlyPackageName": "teams",
-        "name": "Validades para Times",
-        "description": "O melhor aplicativo de validades que você já conheçe agora sincronizado os dados entre seu time",
-        "logo": "./Assets/Images/Apps/teams.png",
-        "AppStore": "https://apps.apple.com/us/app/validades-para-times/id1568936353",
-        "GooglePlay": "https://play.google.com/store/apps/details?id=dev.douglasndm.expirychecker.business",
-        "MSStoreID": "",
-        "backgroundColor": "#5856d6",
-        "textColor": "#FFFFFF",
-        "logoIsWhite": true,
-        "tags": "validades, produtos, vencimentos, mercado, loja, vencido, produto, lojas, promotor, validade, produto vencimento, aplicativo para vencimentos, aplicativo para loja, aplicativo para controlar vencimentos"
-    },
-    {
         "id": "d5aa2060-23fc-456e-987e-80c95c81f0f1",
         "friendlyPackageName": "vod2clips",
         "name": "Vod2Clips",
