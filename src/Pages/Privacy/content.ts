@@ -43,13 +43,15 @@ export const PRIVACY: LegalDocument = {
                         '**Ano de nascimento:** perguntado na primeira abertura, para tratar crianças de forma diferente. Fica só no seu aparelho.',
                         '**Conta anônima (Unity):** ao abrir o jogo, é criado um identificador de jogador, sem nome real, e-mail ou telefone.',
                         '**Ranking (Unity):** a pontuação e o nome de jogador aparecem para todos. O nome é gerado automaticamente; quem tem 13 anos ou mais pode trocá-lo nas configurações.',
+                        '**Corrida online (Unity), opcional:** ao correr com outra pessoa, ela vê o seu nome de jogador, o visual do seu jet ski e do piloto, a sua posição na pista e a sua pontuação. Os servidores da Unity fazem a ligação entre os aparelhos e recebem o endereço IP e a conta anônima. Não há conversa por texto ou voz. A pontuação também vale para o ranking; nós não guardamos as posições nem com quem você correu.',
+                        '**Configurações remotas (Unity):** o jogo consulta o serviço da Unity para saber quais funções estão ligadas, informando a conta anônima, a versão do jogo e dados técnicos do aparelho.',
                         '**Análise de uso (Unity Analytics e Google Analytics para Firebase), só com a sua autorização:** resultado das corridas (pontos, moedas, duração e causa do fim), itens obtidos na loja do jogo, vídeos premiados assistidos e receita dos anúncios exibidos, junto com um identificador da instalação e dados do aparelho.',
                         '**Anúncios (Unity LevelPlay e Unity Ads):** veja a seção [Anúncios](#ads).',
                     ],
                 },
                 '**Se você não autorizar**, o jogo funciona normalmente: a análise de uso fica desligada e os anúncios são pedidos sem personalização. Você pode mudar de ideia nos Ajustes do jogo, em **Privacidade**.',
                 '**De 13 a 17 anos**, a autorização vale só para a análise de uso: os anúncios são sempre pedidos sem personalização. Anúncios personalizados dependem de ter 18 anos ou mais e de autorizar.',
-                '**Menores de 13 anos** não veem esse pedido: a análise de uso fica sempre desligada, os anúncios são marcados como destinados a crianças e o nome no ranking é o automático.',
+                '**Menores de 13 anos** não veem esse pedido: a análise de uso fica sempre desligada, os anúncios são marcados como destinados a crianças e o nome, no ranking e na corrida online, é o automático.',
             ],
         },
         {
@@ -146,7 +148,7 @@ export const PRIVACY: LegalDocument = {
             blocks: [
                 {
                     items: [
-                        '**Fazer os aplicativos funcionarem** (conta, ranking, partidas online, pets cadastrados e compras): execução de contrato (LGPD, art. 7º, V).',
+                        '**Fazer os aplicativos funcionarem** (conta, ranking, partidas e corridas online, pets cadastrados e compras): execução de contrato (LGPD, art. 7º, V).',
                         '**Localização, notificações e demais permissões do aparelho:** consentimento (art. 7º, I).',
                         '**Análise de uso nos jogos:** consentimento, dado no próprio jogo e, no Jogo da Velha e na Tabuada, por um adulto responsável.',
                         '**Análise de uso no DeepVoid, no The Pet Gallery e no site:** legítimo interesse em entender o uso e melhorar os produtos (art. 7º, IX).',
@@ -166,7 +168,7 @@ export const PRIVACY: LegalDocument = {
                 '**Não vendemos os seus dados pessoais.** Compartilhamos o necessário com estes serviços, conforme o aplicativo:',
                 {
                     items: [
-                        '**Unity:** conta anônima, ranking, Unity Analytics e anúncios (LevelPlay e Unity Ads). [Política da Unity](https://unity.com/legal/privacy-policy) e [política para jogadores](https://unity.com/legal/game-player-and-app-user-privacy-policy).',
+                        '**Unity:** conta anônima, ranking, corrida online e configurações remotas do Tropijet, Unity Analytics e anúncios (LevelPlay e Unity Ads). [Política da Unity](https://unity.com/legal/privacy-policy) e [política para jogadores](https://unity.com/legal/game-player-and-app-user-privacy-policy).',
                         '**Google:** Firebase (análise de uso, notificações, login e banco de dados do The Pet Gallery), AdMob, AdSense, Google Analytics, mapas e fontes. [Política do Google](https://policies.google.com/privacy?hl=pt-BR).',
                         '**Photon (Exit Games):** partidas online do Jogo da Velha. [Política da Photon](https://www.photonengine.com/terms/privacyandcookiepolicy).',
                         '**App Store, Google Play e Microsoft Store:** distribuição dos aplicativos e compras. A Apple e o Google também cuidam do login e das notificações, quando usados.',
@@ -175,7 +177,7 @@ export const PRIVACY: LegalDocument = {
                     ],
                 },
                 'Também podemos compartilhar dados com **autoridades públicas**, quando a lei ou uma ordem judicial exigir, para **defender direitos**, ou em uma **venda ou transferência** de um aplicativo, mantidas as garantias desta Política.',
-                'O nome de jogador e a pontuação do ranking são **públicos** dentro do jogo.',
+                'O nome de jogador e a pontuação do ranking são **públicos** dentro do jogo. Na corrida online do Tropijet, quem corre com você também vê o visual e a posição do seu jet ski.',
             ],
         },
         {
@@ -208,8 +210,8 @@ export const PRIVACY: LegalDocument = {
             blocks: [
                 '**14.1.** O Jogo da Velha e a Tabuada são tratados como destinados a crianças. O Tropijet pode ser jogado por todas as idades e pergunta o ano de nascimento para proteger os menores de 13 anos e não personalizar anúncios para menores de 18.',
                 '**14.2.** Nesses casos, **não pedimos** nome completo, e-mail, telefone, fotos, contatos ou localização precisa, e **não ligamos** a análise de uso sem a autorização de um adulto (no Tropijet, ela nem é oferecida a menores de 13 anos).',
-                '**14.3.** O que ainda é tratado é o necessário para o jogo funcionar: a conta anônima, a pontuação, o nome no ranking, os dados das partidas online e os dados técnicos para exibir anúncios não personalizados.',
-                '**14.4. Aos responsáveis:** no Jogo da Velha e na Tabuada, o apelido digitado aparece para outros jogadores. Oriente a criança a não usar nome, escola, idade ou outro dado que a identifique.',
+                '**14.3.** O que ainda é tratado é o necessário para o jogo funcionar: a conta anônima, a pontuação, o nome no ranking, os dados das partidas e corridas online e os dados técnicos para exibir anúncios não personalizados.',
+                '**14.4. Aos responsáveis:** no Jogo da Velha e na Tabuada, o apelido digitado aparece para outros jogadores. Oriente a criança a não usar nome, escola, idade ou outro dado que a identifique. No Tropijet, menores de 13 anos podem usar a corrida online, sempre com o nome automático e sem conversa.',
                 `**14.5.** O The Pet Gallery e o DeepVoid não são dirigidos a crianças. Se uma criança tiver enviado dados pessoais sem autorização, avise pelo e-mail ${CONTACT} e nós os apagaremos.`,
                 '**14.6.** Pais e responsáveis podem pedir acesso ou exclusão dos dados da criança, ou retirar uma autorização, a qualquer momento.',
             ],
