@@ -1,18 +1,19 @@
 import React from 'react';
-import { Links, Meta, Scripts } from 'react-router';
+import { Links, Meta, Scripts, useLocation } from 'react-router';
 import { Outlet } from 'react-router';
 import { StyleSheetManager, ThemeProvider } from 'styled-components';
 
 import GlobalStyles from './Styles/Global';
 import { ThemeModeProvider, useThemeMode } from './Contexts/ThemeContext';
 import { themes } from './Styles/theme';
+import { languageOf } from './Data/languages';
 
 import ScrollToTop from './Components/ScrollToTop';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({
     children,
 }) => (
-    <html lang="pt-br">
+    <html lang={languageOf(useLocation().pathname)}>
         <head>
             <meta charSet="utf-8" />
             <meta

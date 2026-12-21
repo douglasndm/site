@@ -10,8 +10,8 @@ export const LEGAL = {
     dpo: 'Douglas Nunes de Mattos',
     forum: 'Macaé, Estado do Rio de Janeiro',
     contactEmail: 'suporte@douglasndm.dev',
-    effectiveAt: '21 de dezembro de 2026',
-    updatedAt: '21 de dezembro de 2026',
+    effectiveAt: '2026-12-21',
+    updatedAt: '2026-12-21',
 };
 
 /** Parágrafo ou lista. O texto aceita **negrito** e [link](endereço). */

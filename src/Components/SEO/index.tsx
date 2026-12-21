@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { Language, LANGUAGES } from '../../Data/languages';
+
 interface SEOProps {
     title?: string;
     description?: string;
@@ -10,6 +12,9 @@ interface SEOProps {
     ogType?: 'website' | 'article' | 'product';
     noIndex?: boolean;
     schemaJson?: Record<string, unknown> | Array<Record<string, unknown>>;
+    language?: Language;
+    /** Caminho da mesma página em cada idioma. */
+    alternates?: Record<Language, string>;
 }
 
 const DEFAULT_TITLE =
@@ -32,6 +37,8 @@ const SEO: React.FC<SEOProps> = ({
     ogType = 'website',
     noIndex = false,
     schemaJson,
+    language = 'pt-br',
+    alternates,
 }) => {
     const formattedTitle = title
         ? title.includes('douglasndm.dev')
@@ -57,6 +64,15 @@ const SEO: React.FC<SEOProps> = ({
                 content={noIndex ? 'noindex, nofollow' : 'index, follow'}
             />
             {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+            {alternates &&
+                LANGUAGES.map(({ code }) => (
+                    <link
+                        key={code}
+                        rel="alternate"
+                        hrefLang={code}
+                        href={`${SITE_URL}${alternates[code]}`}
+                    />
+                ))}
 
             {/* Open Graph / Facebook */}
             <meta property="og:site_name" content={SITE_NAME} />
@@ -66,7 +82,12 @@ const SEO: React.FC<SEOProps> = ({
             <meta property="og:url" content={canonicalUrl} />
             <meta property="og:image" content={absoluteImage} />
             <meta property="og:image:alt" content={formattedImageAlt} />
-            <meta property="og:locale" content="pt_BR" />
+            <meta
+                property="og:locale"
+                content={
+                    LANGUAGES.find(({ code }) => code === language)?.ogLocale
+                }
+            />
 
             {/* Twitter */}
             <meta name="twitter:card" content="summary_large_image" />

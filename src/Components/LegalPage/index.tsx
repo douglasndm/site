@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import Footer from '../Footer';
 import Header from '../Header';
+import { Language, LANGUAGES } from '../../Data/languages';
 import { LEGAL, LegalBlock, LegalDocument } from '../../Data/legal';
 
 import {
@@ -12,12 +13,67 @@ import {
     IntroLabel,
     IntroText,
     IntroTitle,
+    Languages,
     Layout,
     LegalCard,
     Prose,
     Summary,
     Toc,
 } from './styles';
+
+const LABELS: Record<
+    Language,
+    {
+        legalDocument: string;
+        effective: string;
+        updated: string;
+        summary: string;
+        summaryNote: string;
+        onThisPage: string;
+        languages: string;
+        /** Aviso das versões traduzidas; {original} é o link da versão em português. */
+        translation?: string;
+    }
+> = {
+    'pt-br': {
+        legalDocument: 'Documento legal',
+        effective: 'Vigência',
+        updated: 'Última atualização',
+        summary: 'Resumo em linguagem simples',
+        summaryNote: 'Não substitui o texto completo.',
+        onThisPage: 'Nesta página',
+        languages: 'Idioma',
+    },
+    en: {
+        legalDocument: 'Legal document',
+        effective: 'Effective',
+        updated: 'Last updated',
+        summary: 'Summary in plain language',
+        summaryNote: 'It does not replace the full text.',
+        onThisPage: 'On this page',
+        languages: 'Language',
+        translation:
+            'This is a translation of the [Portuguese version]({original}), which prevails if there is any difference between them.',
+    },
+    es: {
+        legalDocument: 'Documento legal',
+        effective: 'Vigencia',
+        updated: 'Última actualización',
+        summary: 'Resumen en lenguaje sencillo',
+        summaryNote: 'No sustituye el texto completo.',
+        onThisPage: 'En esta página',
+        languages: 'Idioma',
+        translation:
+            'Esta es una traducción de la [versión en portugués]({original}), que prevalece si hay alguna diferencia entre ellas.',
+    },
+};
+
+function formatDate(date: string, language: Language): string {
+    return new Intl.DateTimeFormat(language, {
+        dateStyle: 'long',
+        timeZone: 'UTC',
+    }).format(new Date(date));
+}
 
 const INLINE = /\*\*(.+?)\*\*|\[(.+?)\]\((.+?)\)/g;
 
@@ -75,76 +131,117 @@ const Block: React.FC<{ block: LegalBlock }> = ({ block }) =>
 
 interface LegalPageProps {
     document: LegalDocument;
+    language?: Language;
+    /** Caminho do documento em cada idioma, quando há traduções. */
+    translations?: Record<Language, string>;
     /** Tags de SEO da página. */
     children?: React.ReactNode;
 }
 
 /** Layout dos textos legais: datas, resumo, índice e seções numeradas. */
-const LegalPage: React.FC<LegalPageProps> = ({ document, children }) => (
-    <Container>
-        {children}
+const LegalPage: React.FC<LegalPageProps> = ({
+    document,
+    language = 'pt-br',
+    translations,
+    children,
+}) => {
+    const labels = LABELS[language];
 
-        <Header />
+    return (
+        <Container>
+            {children}
 
-        <Content>
-            <LegalCard>
-                <IntroLabel>Documento legal</IntroLabel>
-                <IntroTitle>{document.title}</IntroTitle>
-                <Dates>
-                    Vigência: {LEGAL.effectiveAt} · Última atualização:{' '}
-                    {LEGAL.updatedAt}
-                </Dates>
-                <IntroText>{document.intro}</IntroText>
+            <Header />
 
-                <Summary>
-                    <h2>Resumo em linguagem simples</h2>
-                    <p>Não substitui o texto completo.</p>
-                    <ul>
-                        {document.summary.map((item) => (
-                            <li key={item}>{renderInline(item)}</li>
-                        ))}
-                    </ul>
-                </Summary>
-
-                <Layout>
-                    <Toc aria-label="Nesta página">
-                        <strong>Nesta página</strong>
-                        <ol>
-                            {document.sections.map((section, index) => (
-                                <li key={section.id}>
-                                    <a href={`#${section.id}`}>
-                                        {index + 1}. {section.title}
-                                    </a>
-                                </li>
+            <Content>
+                <LegalCard>
+                    <IntroLabel>{labels.legalDocument}</IntroLabel>
+                    {translations && (
+                        <Languages aria-label={labels.languages}>
+                            {LANGUAGES.map(({ code, name }) => (
+                                <Link
+                                    key={code}
+                                    to={translations[code]}
+                                    lang={code}
+                                    hrefLang={code}
+                                    aria-current={
+                                        code === language ? 'page' : undefined
+                                    }
+                                >
+                                    {name}
+                                </Link>
                             ))}
-                        </ol>
-                    </Toc>
+                        </Languages>
+                    )}
+                    <IntroTitle>{document.title}</IntroTitle>
+                    <Dates>
+                        {labels.effective}:{' '}
+                        {formatDate(LEGAL.effectiveAt, language)} ·{' '}
+                        {labels.updated}:{' '}
+                        {formatDate(LEGAL.updatedAt, language)}
+                    </Dates>
+                    {labels.translation && translations && (
+                        <Dates>
+                            {renderInline(
+                                labels.translation.replace(
+                                    '{original}',
+                                    translations['pt-br']
+                                )
+                            )}
+                        </Dates>
+                    )}
+                    <IntroText>{document.intro}</IntroText>
 
-                    <Prose>
-                        {document.sections.map((section, index) => (
-                            <section key={section.id} id={section.id}>
-                                <h2>
-                                    {index + 1}. {section.title}
-                                </h2>
-                                {section.blocks.map((block) => (
-                                    <Block
-                                        key={
-                                            typeof block === 'string'
-                                                ? block
-                                                : block.items[0]
-                                        }
-                                        block={block}
-                                    />
+                    <Summary>
+                        <h2>{labels.summary}</h2>
+                        <p>{labels.summaryNote}</p>
+                        <ul>
+                            {document.summary.map((item) => (
+                                <li key={item}>{renderInline(item)}</li>
+                            ))}
+                        </ul>
+                    </Summary>
+
+                    <Layout>
+                        <Toc aria-label={labels.onThisPage}>
+                            <strong>{labels.onThisPage}</strong>
+                            <ol>
+                                {document.sections.map((section, index) => (
+                                    <li key={section.id}>
+                                        <a href={`#${section.id}`}>
+                                            {index + 1}. {section.title}
+                                        </a>
+                                    </li>
                                 ))}
-                            </section>
-                        ))}
-                    </Prose>
-                </Layout>
-            </LegalCard>
-        </Content>
+                            </ol>
+                        </Toc>
 
-        <Footer />
-    </Container>
-);
+                        <Prose>
+                            {document.sections.map((section, index) => (
+                                <section key={section.id} id={section.id}>
+                                    <h2>
+                                        {index + 1}. {section.title}
+                                    </h2>
+                                    {section.blocks.map((block) => (
+                                        <Block
+                                            key={
+                                                typeof block === 'string'
+                                                    ? block
+                                                    : block.items[0]
+                                            }
+                                            block={block}
+                                        />
+                                    ))}
+                                </section>
+                            ))}
+                        </Prose>
+                    </Layout>
+                </LegalCard>
+            </Content>
+
+            <Footer />
+        </Container>
+    );
+};
 
 export default LegalPage;

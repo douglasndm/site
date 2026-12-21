@@ -36,6 +36,29 @@ export const IntroLabel = styled.span`
     letter-spacing: 0.05em;
 `;
 
+export const Languages = styled.nav`
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+
+    a {
+        padding: 0.25rem 0;
+        color: ${({ theme }) => theme.colors.textMuted};
+
+        &:hover {
+            color: ${({ theme }) => theme.colors.primary};
+        }
+
+        &[aria-current] {
+            color: ${({ theme }) => theme.colors.primary};
+            font-weight: 700;
+            border-bottom: 2px solid currentColor;
+        }
+    }
+`;
+
 export const IntroTitle = styled.h1`
     margin-top: 1rem;
     color: ${({ theme }) => theme.colors.text};
@@ -57,6 +80,10 @@ export const Dates = styled.p`
     margin-top: 0.75rem;
     color: ${({ theme }) => theme.colors.textMuted};
     font-size: 0.9rem;
+
+    a {
+        text-decoration: underline;
+    }
 `;
 
 export const Summary = styled.section`

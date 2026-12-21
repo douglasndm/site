@@ -11,6 +11,8 @@ export default {
             '/',
             ...apps.map((app) => `/app/${app.friendlyPackageName || app.id}`),
             '/privacy',
+            '/en/privacy',
+            '/es/privacy',
             '/terms',
         ];
     },
