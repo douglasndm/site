@@ -1,0 +1,150 @@
+name: Deploy
+
+# Imagem do site (Dockerfile) para o Coolify, que só baixa e roda.
+on:
+    push:
+        branches:
+            - main
+        # Só quando muda algo que entra no site. Para forçar: "Run workflow"
+        # (workflow_dispatch) na aba Actions.
+        paths:
+            - 'src/**'
+            - 'public/**'
+            - 'nginx/**'
+            - 'vite.config.ts'
+            - 'react-router.config.ts'
+            - 'tsconfig.json'
+            - 'package.json'
+            - 'pnpm-workspace.yaml'
+            - 'pnpm-lock.yaml'
+            - '.npmrc'
+            - 'Dockerfile'
+            - '.dockerignore'
+            - '.github/workflows/deploy.yml'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: production-deploy
+    cancel-in-progress: false
+
+env:
+    IMAGE_NAME: ghcr.io/${{ github.repository }}
+
+jobs:
+    build:
+        name: Build image
+        runs-on: ubuntu-latest
+        # "Run workflow" aceita qualquer branch; só a main vai para produção.
+        if: github.ref == 'refs/heads/main'
+        permissions:
+            contents: read
+            packages: write
+
+        steps:
+            - uses: actions/checkout@v5
+
+            - uses: docker/setup-buildx-action@v4
+
+            - uses: docker/login-action@v4
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+
+            - uses: docker/build-push-action@v7
+              with:
+                  context: .
+                  platforms: linux/amd64
+                  pull: true
+                  push: true
+                  tags: |
+                      ${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
+                      ${{ env.IMAGE_NAME }}:latest
+                  cache-from: type=registry,ref=${{ env.IMAGE_NAME }}:buildcache
+                  cache-to: type=registry,ref=${{ env.IMAGE_NAME }}:buildcache,mode=max
+
+    # O Coolify só existe dentro da tailnet: o job entra nela pelo Headscale com
+    # uma chave efêmera (o nó some quando o job termina), fixa a tag desta
+    # imagem no app e espera o deploy terminar. O repositório é público, então os
+    # endereços da rede ficam em secrets, que o GitHub mascara nos logs.
+    deploy:
+        name: Deploy to production (Coolify)
+        needs: build
+        runs-on: ubuntu-latest
+        environment: production
+        timeout-minutes: 20
+
+        steps:
+            - name: Join tailnet
+              uses: tailscale/github-action@v3
+              with:
+                  # pre-auth key do Headscale: reutilizável e efêmera
+                  authkey: ${{ secrets.TS_AUTHKEY }}
+                  args: --login-server=${{ secrets.HEADSCALE_URL }}
+                  hostname: gh-deploy-site-${{ github.run_id }}
+
+            - name: Deploy image on Coolify
+              shell: bash
+              env:
+                  COOLIFY_URL: ${{ secrets.COOLIFY_URL }}
+                  COOLIFY_APP_UUID: ${{ vars.COOLIFY_APP_UUID }}
+                  # token de API do Coolify com as permissões write e deploy
+                  COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+                  IMAGE_TAG: sha-${{ github.sha }}
+              run: |
+                  set -Eeuo pipefail
+
+                  # O GitHub só mascara o secret inteiro; em falha de conexão, o curl
+                  # mostra o host sozinho.
+                  host=$(sed -E 's#^[a-z]+://([^:/]+).*#\1#' <<<"$COOLIFY_URL")
+                  echo "::add-mask::${host}"
+
+                  # Em erro, a resposta do Coolify (que diz o motivo) vai para o log.
+                  api() {
+                      local body code
+                      body=$(mktemp)
+                      code=$(curl -sS --retry 3 --retry-connrefused --connect-timeout 10 \
+                          -o "$body" -w '%{http_code}' \
+                          -H "Authorization: Bearer ${COOLIFY_TOKEN}" \
+                          -H 'Accept: application/json' \
+                          -H 'Content-Type: application/json' "$@")
+                      if [ "${code}" -ge 400 ]; then
+                          echo "::error::Coolify HTTP ${code}: $(head -c 500 "$body")" >&2
+                          rm -f "$body"; return 1
+                      fi
+                      cat "$body"; rm -f "$body"
+                  }
+
+                  # espera a rota até o Coolify (direta ou por DERP)
+                  for _ in $(seq 1 12); do
+                      sudo tailscale ping -c 1 --timeout 5s "$host" >/dev/null 2>&1 && break
+                      sleep 5
+                  done
+
+                  # tag fixa por commit: reimplantar um run antigo sobe a imagem
+                  # dele, e o rollback é só reimplantar uma tag anterior
+                  api -X PATCH "${COOLIFY_URL}/api/v1/applications/${COOLIFY_APP_UUID}" \
+                      -d "{\"docker_registry_image_tag\":\"${IMAGE_TAG}\"}" >/dev/null
+
+                  response=$(api -X POST "${COOLIFY_URL}/api/v1/deploy" \
+                      -d "{\"uuid\":\"${COOLIFY_APP_UUID}\",\"force\":false}")
+                  deployment=$(jq -r '.deployments[0].deployment_uuid // empty' <<<"$response")
+                  if [ -z "$deployment" ]; then
+                      echo "::error::o Coolify não iniciou o deploy: ${response}"; exit 1
+                  fi
+                  echo "Deployment ${deployment} (${IMAGE_TAG})"
+
+                  # --wait do Coolify: o job só fica verde com o deploy concluído
+                  for _ in $(seq 1 90); do
+                      status=$(api "${COOLIFY_URL}/api/v1/deployments/${deployment}" | jq -r '.status')
+                      case "$status" in
+                          finished) echo "Deploy concluído"; exit 0 ;;
+                          failed|cancelled-by-user|skipped)
+                              echo "::error::deploy ${deployment} terminou como ${status} (logs no Coolify)"; exit 1 ;;
+                      esac
+                      sleep 10
+                  done
+                  echo "::error::deploy ${deployment} não terminou em 15 minutos"; exit 1
