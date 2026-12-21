@@ -78,7 +78,34 @@ jobs:
         timeout-minutes: 20
 
         steps:
+            # Alguns runners (vistos na AWS us-west-2) não alcançam a VPS: a conexão
+            # é descartada antes dela, e o "tailscale up" ficaria preso por mais de
+            # 10 minutos sem dizer o motivo. "Re-run failed jobs" sorteia outro
+            # runner e não refaz a imagem.
+            - name: Check Headscale is reachable
+              shell: bash
+              env:
+                  HEADSCALE_URL: ${{ secrets.HEADSCALE_URL }}
+              run: |
+                  # Qualquer resposta HTTP prova que há rota. Sem -S: a mensagem de
+                  # erro do curl mostraria o host.
+                  for _ in 1 2; do
+                      code=0
+                      curl -s -o /dev/null --connect-timeout 8 -m 10 "${HEADSCALE_URL}/health" || code=$?
+                      [ "$code" = 0 ] && exit 0
+                      sleep 2
+                  done
+                  case "$code" in
+                      7|28)
+                          ip=$(curl -fs -m 5 https://api.ipify.org || true)
+                          echo "::error::este runner (IP ${ip:-desconhecido}) não alcança o Headscale; use \"Re-run failed jobs\" para tentar em outro" ;;
+                      *)
+                          echo "::error::a checagem do Headscale falhou (curl ${code}); confira o secret HEADSCALE_URL, o DNS e o certificado" ;;
+                  esac
+                  exit 1
+
             - name: Join tailnet
+              timeout-minutes: 3
               uses: tailscale/github-action@v3
               with:
                   # pre-auth key do Headscale: reutilizável e efêmera
