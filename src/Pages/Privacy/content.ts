@@ -51,7 +51,7 @@ export const PRIVACY: LegalDocument = {
                 },
                 '**Se você não autorizar**, o jogo funciona normalmente: a análise de uso fica desligada e os anúncios são pedidos sem personalização. Você pode mudar de ideia nos Ajustes do jogo, em **Privacidade**.',
                 '**De 13 a 17 anos**, a autorização vale só para a análise de uso: os anúncios são sempre pedidos sem personalização. Anúncios personalizados dependem de ter 18 anos ou mais e de autorizar.',
-                '**Menores de 13 anos** não veem esse pedido: a análise de uso fica sempre desligada, os anúncios são marcados como destinados a crianças e o nome, no ranking e na corrida online, é o automático.',
+                '**Menores de 13 anos** não veem esse pedido: a análise de uso fica sempre desligada, não há anúncios no Android, no iPhone os anúncios são marcados como destinados a crianças, e o nome, no ranking e na corrida online, é o automático.',
             ],
         },
         {
@@ -138,7 +138,7 @@ export const PRIVACY: LegalDocument = {
                 '**9.1.** Os anúncios ajudam a manter os aplicativos gratuitos. Para exibi-los, medi-los e evitar fraudes, as redes podem receber o endereço IP, a localização aproximada deduzida dele, informações do aparelho, o identificador de publicidade (quando disponível) e o que aconteceu com o anúncio, como exibição e clique.',
                 '**9.2.** Redes usadas: **Unity LevelPlay (ironSource) e Unity Ads** nos jogos, e **Google AdMob** no Jogo da Velha, na Tabuada, no DeepVoid e no The Pet Gallery. Elas também tratam esses dados conforme as próprias políticas, indicadas na seção [Com quem compartilhamos](#sharing).',
                 '**9.3. Vídeos premiados:** no Tropijet, você pode escolher assistir a um vídeo para ganhar uma recompensa. A entrega da recompensa só entra na análise de uso se você a tiver autorizado.',
-                '**9.4. Crianças:** no Jogo da Velha, na Tabuada e no Tropijet (para menores de 13 anos), informamos às redes que o público é infantil, para que não personalizem os anúncios. No Tropijet, quem tem de 13 a 17 anos também recebe só anúncios pedidos sem personalização. As redes ainda recebem dados técnicos, como o endereço IP, para exibir e medir o anúncio.',
+                '**9.4. Crianças:** no Jogo da Velha, na Tabuada e no Tropijet (para menores de 13 anos), informamos às redes que o público é infantil, para que não personalizem os anúncios. No Android, o Tropijet não mostra nenhum anúncio para menores de 13 anos. No Tropijet, quem tem de 13 a 17 anos também recebe só anúncios pedidos sem personalização. As redes ainda recebem dados técnicos, como o endereço IP, para exibir e medir o anúncio.',
                 '**9.5. Suas escolhas:** no iOS, o rastreamento entre aplicativos depende da permissão da Apple, que você pode mudar nos ajustes de privacidade do aparelho. No Android, você pode apagar o identificador de publicidade nas configurações de privacidade. No Tropijet, use também a opção Privacidade, nos Ajustes do jogo.',
             ],
         },
