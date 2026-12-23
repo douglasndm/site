@@ -13,6 +13,9 @@ export default {
             '/privacy',
             '/en/privacy',
             '/es/privacy',
+            '/tropijet/support',
+            '/en/tropijet/support',
+            '/es/tropijet/support',
             '/terms',
         ];
     },

@@ -134,6 +134,8 @@ interface LegalPageProps {
     language?: Language;
     /** Caminho do documento em cada idioma, quando há traduções. */
     translations?: Record<Language, string>;
+    /** Etiqueta de uma página de ajuda: sem ela, é documento legal, com datas. */
+    helpLabel?: string;
     /** Tags de SEO da página. */
     children?: React.ReactNode;
 }
@@ -143,6 +145,7 @@ const LegalPage: React.FC<LegalPageProps> = ({
     document,
     language = 'pt-br',
     translations,
+    helpLabel,
     children,
 }) => {
     const labels = LABELS[language];
@@ -155,7 +158,7 @@ const LegalPage: React.FC<LegalPageProps> = ({
 
             <Content>
                 <LegalCard>
-                    <IntroLabel>{labels.legalDocument}</IntroLabel>
+                    <IntroLabel>{helpLabel ?? labels.legalDocument}</IntroLabel>
                     {translations && (
                         <Languages aria-label={labels.languages}>
                             {LANGUAGES.map(({ code, name }) => (
@@ -174,33 +177,39 @@ const LegalPage: React.FC<LegalPageProps> = ({
                         </Languages>
                     )}
                     <IntroTitle>{document.title}</IntroTitle>
-                    <Dates>
-                        {labels.effective}:{' '}
-                        {formatDate(LEGAL.effectiveAt, language)} ·{' '}
-                        {labels.updated}:{' '}
-                        {formatDate(LEGAL.updatedAt, language)}
-                    </Dates>
-                    {labels.translation && translations && (
-                        <Dates>
-                            {renderInline(
-                                labels.translation.replace(
-                                    '{original}',
-                                    translations['pt-br']
-                                )
+                    {!helpLabel && (
+                        <>
+                            <Dates>
+                                {labels.effective}:{' '}
+                                {formatDate(LEGAL.effectiveAt, language)} ·{' '}
+                                {labels.updated}:{' '}
+                                {formatDate(LEGAL.updatedAt, language)}
+                            </Dates>
+                            {labels.translation && translations && (
+                                <Dates>
+                                    {renderInline(
+                                        labels.translation.replace(
+                                            '{original}',
+                                            translations['pt-br']
+                                        )
+                                    )}
+                                </Dates>
                             )}
-                        </Dates>
+                        </>
                     )}
                     <IntroText>{document.intro}</IntroText>
 
-                    <Summary>
-                        <h2>{labels.summary}</h2>
-                        <p>{labels.summaryNote}</p>
-                        <ul>
-                            {document.summary.map((item) => (
-                                <li key={item}>{renderInline(item)}</li>
-                            ))}
-                        </ul>
-                    </Summary>
+                    {document.summary.length > 0 && (
+                        <Summary>
+                            <h2>{labels.summary}</h2>
+                            <p>{labels.summaryNote}</p>
+                            <ul>
+                                {document.summary.map((item) => (
+                                    <li key={item}>{renderInline(item)}</li>
+                                ))}
+                            </ul>
+                        </Summary>
+                    )}
 
                     <Layout>
                         <Toc aria-label={labels.onThisPage}>

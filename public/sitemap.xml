@@ -56,6 +56,21 @@
         <priority>0.5</priority>
     </url>
     <url>
+        <loc>https://douglasndm.dev/tropijet/support</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://douglasndm.dev/en/tropijet/support</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
+        <loc>https://douglasndm.dev/es/tropijet/support</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+    <url>
         <loc>https://douglasndm.dev/terms</loc>
         <changefreq>monthly</changefreq>
         <priority>0.5</priority>
