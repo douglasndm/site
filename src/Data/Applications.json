@@ -17,6 +17,20 @@
         "tags": "validades, produtos, vencimentos, mercado, loja, vencido, produto, lojas, promotor, validade, produto vencimento, aplicativo para vencimentos, aplicativo para loja, aplicativo para controlar vencimentos"
     },
     {
+        "id": "105ae696-2632-4c68-8192-4e56a80602c7",
+        "friendlyPackageName": "tropijet",
+        "name": "Tropijet",
+        "description": "Pilote seu jet ski, desvie dos obstáculos, pegue moedas e fuja da Guarda Costeira!",
+        "logo": "./Assets/Images/Apps/tropijet.png",
+        "AppStore": "",
+        "GooglePlay": "https://play.google.com/store/apps/details?id=com.tropijet.game",
+        "MSStoreID": "",
+        "GooglePlayUmamiLink": "https://go.douglasndm.dev/q/tropijet-douglasndm-googleplay",
+        "backgroundColor": "#1fa2f0",
+        "textColor": "#FFFFFF",
+        "tags": "tropijet, jogo, jogo de corrida, corrida infinita, jet ski, jetski, praia, mar, verão, tropical, arcade, endless runner, jogo casual"
+    },
+    {
         "id": "d5aa2060-23fc-456e-987e-80c95c81f0f1",
         "friendlyPackageName": "vod2clips",
         "name": "Vod2Clips",
