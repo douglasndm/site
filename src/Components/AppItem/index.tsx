@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 
 import { useThemeMode } from '../../Contexts/ThemeContext';
-import { trackEvent } from '../../Utils/usage';
+import { linkFor, trackEvent } from '../../Utils/usage';
 import appStoreLight from '../../Assets/Images/Stores/AppStore/PT-BR/Light.svg';
 import appStoreDark from '../../Assets/Images/Stores/AppStore/PT-BR/Dark.svg';
 import googlePlayBadge from '../../Assets/Images/Stores/GooglePlay/GetItOnGooglePlay_Badge_Web_color_Portuguese-Brazil.svg';
@@ -42,6 +42,8 @@ const AppItem: React.FC<Props> = ({
         MSStoreID,
         AppStore,
         GooglePlay,
+        MoreInfoURL,
+        UmamiLink,
     } = App;
     const { themeMode } = useThemeMode();
 
@@ -133,10 +135,16 @@ const AppItem: React.FC<Props> = ({
                         ))}
                     </StoreButtons>
 
-                    {!!App.MoreInfoURL && (
+                    {!!MoreInfoURL && (
                         <ActionButtons>
                             <SecondaryButton
-                                href={App.MoreInfoURL}
+                                href={MoreInfoURL}
+                                onClick={(event) => {
+                                    event.currentTarget.href = linkFor(
+                                        MoreInfoURL,
+                                        UmamiLink
+                                    );
+                                }}
                                 target="_blank"
                                 rel="noreferrer"
                             >

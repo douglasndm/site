@@ -105,6 +105,16 @@ export function externalReferrer(
     }
 }
 
+/**
+ * Endereço de um botão no momento do clique: o link do Umami, que conta o clique
+ * no servidor e redireciona, ou o destino direto para quem não é contado.
+ */
+export function linkFor(target: string, umamiLink: string | undefined): string {
+    const isCounted =
+        window.location.hostname === PRODUCTION_HOST && isUsageOn();
+    return umamiLink && isCounted ? umamiLink : target;
+}
+
 /** Mantém a visita junta entre as páginas; fica só na memória. */
 let visitToken: string | null = null;
 

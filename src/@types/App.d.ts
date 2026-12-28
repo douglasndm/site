@@ -8,6 +8,7 @@ interface IApp {
     GooglePlay: string;
     MSStoreID: string;
     MoreInfoURL?: string;
+    UmamiLink?: string;
     tags: string;
 
     backgroundColor: string;

@@ -7,6 +7,7 @@ import Header from '../../Components/Header';
 import AppItem from '../../Components/AppItem';
 import Footer from '../../Components/Footer';
 import SEO from '../../Components/SEO';
+import { linkFor } from '../../Utils/usage';
 
 import {
     Container,
@@ -135,6 +136,12 @@ const App: React.FC = () => {
                             {app.MoreInfoURL ? (
                                 <a
                                     href={app.MoreInfoURL}
+                                    onClick={(event) => {
+                                        event.currentTarget.href = linkFor(
+                                            app.MoreInfoURL,
+                                            app.UmamiLink
+                                        );
+                                    }}
                                     target="_blank"
                                     rel="noreferrer"
                                 >
