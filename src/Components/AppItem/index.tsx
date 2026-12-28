@@ -44,6 +44,8 @@ const AppItem: React.FC<Props> = ({
         GooglePlay,
         MoreInfoURL,
         UmamiLink,
+        AppStoreUmamiLink,
+        GooglePlayUmamiLink,
     } = App;
     const { themeMode } = useThemeMode();
 
@@ -59,12 +61,14 @@ const AppItem: React.FC<Props> = ({
         {
             id: 'google_play',
             href: GooglePlay,
+            umamiLink: GooglePlayUmamiLink,
             src: googlePlayBadge,
             alt: `Baixar ${name} no Google Play`,
         },
         {
             id: 'app_store',
             href: AppStore,
+            umamiLink: AppStoreUmamiLink,
             src: themeMode === 'dark' ? appStoreLight : appStoreDark,
             alt: `Baixar ${name} na App Store`,
         },
@@ -113,12 +117,16 @@ const AppItem: React.FC<Props> = ({
                                 href={store.href}
                                 target={store.isMS ? '_self' : '_blank'}
                                 rel={store.isMS ? undefined : 'noreferrer'}
-                                onClick={() =>
+                                onClick={(event) => {
                                     trackEvent('store_link_opened', {
                                         store: store.id,
                                         app: friendlyPackageName,
-                                    })
-                                }
+                                    });
+                                    event.currentTarget.href = linkFor(
+                                        store.href,
+                                        store.umamiLink
+                                    );
+                                }}
                             >
                                 <StoreBadge
                                     src={store.src}

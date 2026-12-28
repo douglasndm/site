@@ -40,6 +40,8 @@
         "MSStoreID": "",
         "MoreInfoURL": "https://playtrax.app",
         "UmamiLink": "https://go.playtrax.app/q/playtrax-douglasndm",
+        "AppStoreUmamiLink": "https://go.playtrax.app/q/playtrax-douglasndm-appstore",
+        "GooglePlayUmamiLink": "https://go.playtrax.app/q/playtrax-douglasndm-googleplay",
         "backgroundColor": "#1e293b",
         "textColor": "#FFFFFF",
         "logoIsWhite": true,
