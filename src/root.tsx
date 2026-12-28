@@ -9,6 +9,7 @@ import { themes } from './Styles/theme';
 import { languageOf } from './Data/languages';
 
 import ScrollToTop from './Components/ScrollToTop';
+import UsageTracker from './Components/UsageTracker';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({
     children,
@@ -94,6 +95,7 @@ const AppContent: React.FC = () => {
         <ThemeProvider theme={themes[themeMode]}>
             <GlobalStyles />
             <ScrollToTop />
+            <UsageTracker />
             <Outlet />
         </ThemeProvider>
     );

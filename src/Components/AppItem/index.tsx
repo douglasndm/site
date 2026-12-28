@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 
 import { useThemeMode } from '../../Contexts/ThemeContext';
+import { trackEvent } from '../../Utils/usage';
 import appStoreLight from '../../Assets/Images/Stores/AppStore/PT-BR/Light.svg';
 import appStoreDark from '../../Assets/Images/Stores/AppStore/PT-BR/Dark.svg';
 import googlePlayBadge from '../../Assets/Images/Stores/GooglePlay/GetItOnGooglePlay_Badge_Web_color_Portuguese-Brazil.svg';
@@ -54,16 +55,19 @@ const AppItem: React.FC<Props> = ({
 
     const storeLinks = [
         {
+            id: 'google_play',
             href: GooglePlay,
             src: googlePlayBadge,
             alt: `Baixar ${name} no Google Play`,
         },
         {
+            id: 'app_store',
             href: AppStore,
             src: themeMode === 'dark' ? appStoreLight : appStoreDark,
             alt: `Baixar ${name} na App Store`,
         },
         {
+            id: 'microsoft_store',
             href: msStoreId
                 ? `https://get.microsoft.com/installer/download/${msStoreId}?referrer=appbadge`
                 : MSStoreID
@@ -107,6 +111,12 @@ const AppItem: React.FC<Props> = ({
                                 href={store.href}
                                 target={store.isMS ? '_self' : '_blank'}
                                 rel={store.isMS ? undefined : 'noreferrer'}
+                                onClick={() =>
+                                    trackEvent('store_link_opened', {
+                                        store: store.id,
+                                        app: friendlyPackageName,
+                                    })
+                                }
                             >
                                 <StoreBadge
                                     src={store.src}

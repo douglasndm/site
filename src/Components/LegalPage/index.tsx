@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import Footer from '../Footer';
 import Header from '../Header';
+import UsageChoice from '../UsageChoice';
 import { Language, LANGUAGES } from '../../Data/languages';
 import { LEGAL, LegalBlock, LegalDocument } from '../../Data/legal';
 
@@ -118,16 +119,26 @@ function renderInline(text: string): React.ReactNode[] {
     return nodes;
 }
 
-const Block: React.FC<{ block: LegalBlock }> = ({ block }) =>
-    typeof block === 'string' ? (
-        <p>{renderInline(block)}</p>
-    ) : (
+const Block: React.FC<{ block: LegalBlock; language: Language }> = ({
+    block,
+    language,
+}) => {
+    if (typeof block === 'string') return <p>{renderInline(block)}</p>;
+    if ('widget' in block) return <UsageChoice language={language} />;
+
+    return (
         <ul>
             {block.items.map((item) => (
                 <li key={item}>{renderInline(item)}</li>
             ))}
         </ul>
     );
+};
+
+function blockKey(block: LegalBlock): string {
+    if (typeof block === 'string') return block;
+    return 'widget' in block ? block.widget : block.items[0];
+}
 
 interface LegalPageProps {
     document: LegalDocument;
@@ -233,12 +244,9 @@ const LegalPage: React.FC<LegalPageProps> = ({
                                     </h2>
                                     {section.blocks.map((block) => (
                                         <Block
-                                            key={
-                                                typeof block === 'string'
-                                                    ? block
-                                                    : block.items[0]
-                                            }
+                                            key={blockKey(block)}
                                             block={block}
+                                            language={language}
                                         />
                                     ))}
                                 </section>

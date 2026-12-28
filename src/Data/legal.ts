@@ -10,12 +10,18 @@ export const LEGAL = {
     dpo: 'Douglas Nunes de Mattos',
     forum: 'Macaé, Estado do Rio de Janeiro',
     contactEmail: 'suporte@douglasndm.dev',
-    effectiveAt: '2026-12-24',
-    updatedAt: '2026-12-24',
+    effectiveAt: '2026-12-28',
+    updatedAt: '2026-12-28',
 };
 
-/** Parágrafo ou lista. O texto aceita **negrito** e [link](endereço). */
-export type LegalBlock = string | { items: string[] };
+/**
+ * Parágrafo, lista ou o botão que liga e desliga a contagem de visitas. O texto
+ * aceita **negrito** e [link](endereço).
+ */
+export type LegalBlock =
+    | string
+    | { items: string[] }
+    | { widget: 'usage-choice' };
 
 export interface LegalSection {
     id: string;
