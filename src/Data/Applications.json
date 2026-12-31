@@ -36,6 +36,7 @@
         "name": "Vod2Clips",
         "description": "Terminou a live, seus clipes chegam prontos: cortados, legendados e na vertical.",
         "logo": "./Assets/Images/Apps/vod2clips.svg",
+        "socialImage": "./Assets/Images/Apps/vod2clips-social.png",
         "AppStore": "",
         "GooglePlay": "",
         "MSStoreID": "",

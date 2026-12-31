@@ -68,7 +68,7 @@ const App: React.FC = () => {
         }
 
         const appPageUrl = `https://douglasndm.dev/app/${app.friendlyPackageName || app.id}`;
-        const logoUrl = `https://douglasndm.dev/${app.logo.replace(/^\.?\//, '')}`;
+        const imageUrl = `https://douglasndm.dev/${(app.socialImage ?? app.logo).replace(/^\.?\//, '')}`;
 
         return {
             '@context': 'https://schema.org',
@@ -83,7 +83,7 @@ const App: React.FC = () => {
                 price: '0',
                 priceCurrency: 'BRL',
             },
-            image: logoUrl,
+            image: imageUrl,
             url: appPageUrl,
             ...(app.GooglePlay ? { downloadUrl: app.GooglePlay } : {}),
             ...(app.AppStore ? { installUrl: app.AppStore } : {}),
@@ -104,7 +104,7 @@ const App: React.FC = () => {
                     description={app.description}
                     keywords={app.tags}
                     canonicalUrl={canonicalUrl}
-                    image={app.logo}
+                    image={app.socialImage ?? app.logo}
                     imageAlt={`Logo do aplicativo ${app.name}`}
                     schemaJson={appSchema}
                 />

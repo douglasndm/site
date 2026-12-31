@@ -4,6 +4,8 @@ interface IApp {
     name: string;
     description: string;
     logo: string;
+    /** Imagem da prévia do link, quando o logo não serve (as redes não mostram SVG). */
+    socialImage?: string;
     AppStore: string;
     GooglePlay: string;
     MSStoreID: string;
